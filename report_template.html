@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт по диалогу — {{ client_name }}</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #333;
+        }
+        h1 {
+            font-size: 18pt;
+            color: #1a365d;
+            border-bottom: 2px solid #2b6cb0;
+            padding-bottom: 0.3em;
+            margin-bottom: 1.2em;
+        }
+        .section {
+            background: #f7fafc;
+            border-left: 4px solid #2b6cb0;
+            padding: 0.8em 1em;
+            margin-bottom: 1em;
+        }
+        .section-title {
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 0.6em;
+            font-size: 12pt;
+        }
+        .field-row {
+            display: flex;
+            margin-bottom: 0.5em;
+        }
+        .field-row:last-child { margin-bottom: 0; }
+        .field-label {
+            flex: 0 0 220px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .field-value {
+            flex: 1;
+        }
+        .client-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6em;
+            margin-bottom: 0.5em;
+        }
+        .client-name { font-weight: 600; font-size: 12pt; }
+        .mood-indicator {
+            display: inline-block;
+            padding: 0.2em 0.5em;
+            font-size: 9pt;
+            border-radius: 4px;
+            background: #e2e8f0;
+            color: #4a5568;
+            font-weight: 500;
+        }
+        .footer {
+            margin-top: 2em;
+            font-size: 9pt;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <h1>Отчёт по диалогу с клиентом</h1>
+
+    <div class="section">
+        <div class="section-title">1. Базовые данные</div>
+        <div class="client-header">
+            <span class="client-name">{{ client_name }}</span>
+            <span class="mood-indicator">{{ mood }}</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Дата контакта:</span>
+            <span class="field-value">{{ contact_date }}</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Менеджер:</span>
+            <span class="field-value">{{ manager }}</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Статус лида:</span>
+            <span class="field-value">{{ lead_status }}</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">2. Запрос клиента</div>
+        <div class="field-row">
+            <span class="field-label">Цель:</span>
+            <span class="field-value">{{ goal }}</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Бюджет:</span>
+            <span class="field-value">{{ budget }}</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Параметры объекта:</span>
+            <span class="field-value">{{ object_params }}</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Заинтересованность в конкретном объекте:</span>
+            <span class="field-value">{{ interest_in_object }}</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">3. Действия и договорённости</div>
+        <div class="field-row">
+            <span class="field-label">Предложение клиенту:</span>
+            <span class="field-value">{{ offer_to_client }}</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Способ связи:</span>
+            <span class="field-value">{{ contact_method }}</span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Следующие шаги:</span>
+            <span class="field-value">{{ next_steps }}</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        Документ сформирован автоматически на основе анализа диалога.
+    </div>
+</body>
+</html>
